@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Rockstar Games | Home</title>
+    <link rel="icon" href="images/icon1.jpg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Authentic Rockstar & Game-Specific Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Black&amp;family=Bebas+Neue&amp;family=Cinzel:wght@700;900&amp;family=Courier+Prime:wght@700&amp;family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;family=Permanent+Marker&amp;family=Rye&amp;display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    
+
+    
+
+
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-world="0" class="antialiased selection:bg-rockstar-gold selection:text-black">
+
+    <!-- Global Overlays: Dead Eye, Wanted Police Strobe, Film Grain -->
+    <div id="deadeye-overlay" class="fixed inset-0 z-[90]"></div>
+    <div id="wanted-strobe-overlay" class="fixed inset-0 z-[85]"></div>
+    <div class="fixed inset-0 z-[80] film-grain"></div>
+
+    <!-- Custom Precision Targeting Reticle (Desktop) -->
+    <div id="custom-reticle" class="hidden lg:block fixed pointer-events-none z-[150] -translate-x-1/2 -translate-y-1/2 transition-transform duration-75">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+            <circle id="reticle-ring" cx="18" cy="18" r="13" fill="none" stroke="#fcaf17" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85"></circle>
+            <circle id="reticle-dot" cx="18" cy="18" r="2.2" fill="#fcaf17"></circle>
+        </svg>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Classic Rockstar Top-Left Cheat Activated Banner -->
+    <div id="cheat-banner" class="rounded-r-xl">
+        <div class="text-[10px] font-mono uppercase tracking-[0.28em] text-rockstar-gold font-bold">CHEAT ACTIVATED</div>
+        <div id="cheat-banner-text" class="text-sm font-black text-white uppercase tracking-wide mt-0.5">HEALTH, ARMOR &amp; +$250,000</div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ZERO-CLICK AUTOMATIC 1.8s CINEMATIC R* STROBE & FILM-BURN INTRO    -->
+    <!-- ===================================================================== -->
+    <div id="intro-splash" class="fixed inset-0 z-[200] bg-[#040406] flex flex-col items-center justify-center overflow-hidden pointer-events-none transition-opacity duration-500">
+        <!-- Golden & Crimson Film-Burn Light Leak -->
+        <div class="absolute inset-0 animate-film-burn bg-[radial-gradient(circle_at_center,rgba(252,175,23,0.42)_0%,rgba(204,0,0,0.22)_38%,rgba(4,4,6,0.98)_75%)]"></div>
+
+        <!-- Anamorphic Lens Flare Sweep -->
+        <div class="absolute inset-y-0 w-48 bg-gradient-to-r from-transparent via-amber-200/30 to-transparent animate-lens-flare"></div>
+
+        <!-- Rockstar R* Emblem -->
+        <div class="relative z-10 flex flex-col items-center animate-intro-emblem">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-rockstar-gold flex items-center justify-center shadow-[0_0_100px_rgba(252,175,23,0.85)] border-2 border-yellow-100/70">
+                <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24">
+                    <path d="M22 94 L35 24 L69 24 C84 24 91 32 89 45 C87 56 79 63 68 65 L82 94 L62 94 L50 67 L43 67 L38 94 Z M46 52 L61 52 C67 52 71 49 72 44 C73 39 69 37 63 37 L49 37 Z" fill="#060609"></path>
+                    <polygon points="93,66 97,77 109,77 99,84 103,95 93,88 83,95 87,84 77,77 89,77" fill="#060609" stroke="#fcaf17" stroke-width="1.5"></polygon>
+                </svg>
+            </div>
+            <div class="mt-5 text-xs font-mono tracking-[0.42em] text-rockstar-gold uppercase font-bold">
+                ROCKSTAR GAMES PRESENTS
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. STICKY GLASSMORPHIC TOP NAVIGATION BAR & WANTED HUD                 -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 inset-x-0 z-[70] glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Left: R* Logo + Games Mega-Drawer Trigger -->
+            <div class="flex items-center gap-4 sm:gap-6">
+                <button id="btn-games-drawer" class="flex items-center gap-3 group cursor-pointer focus:outline-none" title="Open Games Mega-Drawer">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rockstar-gold group-hover:bg-rockstar-goldHover flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+                        <svg viewBox="0 0 120 120" class="w-7 h-7 sm:w-8 sm:h-8">
+                            <path d="M22 94 L35 24 L69 24 C84 24 91 32 89 45 C87 56 79 63 68 65 L82 94 L62 94 L50 67 L43 67 L38 94 Z M46 52 L61 52 C67 52 71 49 72 44 C73 39 69 37 63 37 L49 37 Z" fill="#060609"></path>
+                            <polygon points="93,66 97,77 109,77 99,84 103,95 93,88 83,95 87,84 77,77 89,77" fill="#060609"></polygon>
+                        </svg>
+                    </div>
+                    <div class="rs-link hidden md:flex items-center gap-2 group-hover:text-rockstar-gold transition-colors">
+                        <span>Games</span>
+                        <i id="drawer-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+                    </div>
+                </button>
+
+                <!-- Primary Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8" aria-label="Primary"><a href="newswire.html" class="rs-link flex items-center gap-1.5">Newswire</a><a href="videos.html" class="rs-link flex items-center gap-1.5">Videos</a><a href="gallery.html" class="rs-link flex items-center gap-1.5">Downloads</a><a href="https://store.rockstargames.com" target="_blank" rel="noopener noreferrer" class="rs-link flex items-center gap-1.5">Store <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="https://support.rockstargames.com" target="_blank" rel="noopener noreferrer" class="rs-link flex items-center gap-1.5">Support <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></nav>
+            </div>
+
+            <!-- Right: Cash, 5-Star Wanted HUD, Audio & Social Club Launcher -->
+            <div class="flex items-center gap-2.5 sm:gap-3"><button id="m-burger" class="md:hidden w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-white" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+                <!-- Interactive Cash & 5-Star Wanted Level HUD -->
+                <div class="hidden xl:flex items-center gap-3 px-3.5 py-2 rounded-xl bg-black/60 border border-white/10">
+                    <span id="hud-cash-display" class="text-xs font-mono font-bold text-emerald-400">$1,250,000</span>
+                    <span class="text-zinc-700">|</span>
+                    <div class="flex items-center gap-1" title="Click stars to raise/lower Wanted Level or type LEAVEMEALONE">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 mr-1">WANTED</span>
+                        <button data-star="1" class="wanted-star text-xs text-zinc-600 hover:text-rockstar-gold transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+                        <button data-star="2" class="wanted-star text-xs text-zinc-600 hover:text-rockstar-gold transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+                        <button data-star="3" class="wanted-star text-xs text-zinc-600 hover:text-rockstar-gold transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+                        <button data-star="4" class="wanted-star text-xs text-zinc-600 hover:text-rockstar-gold transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+                        <button data-star="5" class="wanted-star text-xs text-zinc-600 hover:text-rockstar-gold transition-colors cursor-pointer"><i class="fa-solid fa-star"></i></button>
+                    </div>
+                </div>
+
+                <!-- Dead Eye Quick Trigger Button -->
+                <button id="btn-deadeye-hud" title="Hold Spacebar or Left Click anywhere for Dead Eye" class="hidden sm:flex items-center gap-2 px-3 h-10 rounded-xl bg-red-950/50 hover:bg-red-900/70 border border-red-500/30 text-red-200 text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer">
+                    <i class="fa-solid fa-crosshairs text-red-400"></i>
+                    <span>DEAD EYE</span>
+                </button>
+
+                <!-- Dedicated Soundtrack Music Toggle -->
+                <button id="btn-nav-music" onclick="SoundEngine.toggleRadio()" title="Play / Pause World Soundtrack Music" class="flex items-center gap-2 px-3 h-10 rounded-xl bg-white/10 hover:bg-rockstar-gold hover:text-black border border-white/15 text-white text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer">
+                    <i id="nav-music-icon" class="fa-solid fa-volume-xmark text-rockstar-gold"></i>
+                    <span id="nav-music-label" class="hidden md:inline">MUSIC: OFF</span>
+                </button>
+
+                <!-- Social Club & R* Launcher Button -->
+                <button onclick="openModal('socialclub-modal')" class="px-3.5 sm:px-4 h-10 rounded-xl bg-rockstar-gold hover:bg-rockstar-goldHover text-black font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition-transform hover:scale-105 cursor-pointer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="hidden sm:inline">Social Club</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="m-menu" class="hidden md:hidden border-t border-white/10 bg-[#090a10]/95 backdrop-blur-2xl px-5 py-4"><div class="flex flex-col"><a href="#" id="m-games" class="rs-link py-3.5 border-b border-white/10">Games</a><a href="newswire.html" class="rs-link py-3.5 border-b border-white/10">Newswire</a><a href="videos.html" class="rs-link py-3.5 border-b border-white/10">Videos</a><a href="gallery.html" class="rs-link py-3.5 border-b border-white/10">Downloads</a><a href="https://store.rockstargames.com" target="_blank" rel="noopener noreferrer" class="rs-link flex items-center gap-2 py-3.5 border-b border-white/10">Store <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a><a href="https://support.rockstargames.com" target="_blank" rel="noopener noreferrer" class="rs-link flex items-center gap-2 py-3.5">Support <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div>
+        <!-- Games Mega-Drawer Dropdown -->
+        <div id="games-mega-drawer" class="hidden border-t border-white/10 bg-[#090a10]/95 backdrop-blur-2xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-mono uppercase tracking-[0.25em] text-rockstar-gold">SELECT ACTIVE UNIVERSE</span>
+                    <button onclick="toggleGamesDrawer(false)" class="text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">CLOSE [ESC]</button>
+                </div>
+                <div id="mega-drawer-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    <div id="tabs"><a href="index.html" aria-current="page">Home</a><a href="newswire.html">Newswire</a><a href="videos.html">Videos</a><a href="games.html">Games</a><a href="gallery.html">Gallery</a></div></header>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INTERACTIVE 4-WORLD HERO STAGE + AMBIENT VIDEO REEL & R* RADIO FM  -->
+    <!-- ===================================================================== -->
+    <section id="hero-section" class="relative min-h-screen pt-20 flex flex-col justify-between overflow-hidden visible tabbed">
+        <!-- Procedural Key-Art Fallback Backdrop Canvas -->
+        <canvas id="hero-keyart-canvas" class="absolute inset-0 w-full h-full object-cover z-0 opacity-90 scale-105 pointer-events-none"></canvas>
+
+        <!-- Real Web-Hosted HD Promotional/Gameplay Key-Art Backdrop Layer -->
+        <img id="hero-keyart-img" src="images/reddeadfirstimage.jpg" onload="handleMediaImgLoad(this)" onerror="handleMediaImgError(this, '', 'rdr2', 1)" alt="Rockstar World Key Art" class="absolute inset-0 w-full h-full object-cover z-0 opacity-85 scale-105 transition-all duration-700 pointer-events-none">
+
+        <!-- Interactive Atmospheric Particle Canvas (Transparent Overlay) -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-[1] pointer-events-none transition-all duration-500"></canvas>
+
+        <!-- Full-Bleed Ambient Cinema Video Loop Layer (Native HTML5 Video for 100% Reliable Playback) -->
+        <div id="hero-ambient-video-wrap" class="absolute inset-0 z-[2] opacity-0 pointer-events-none transition-opacity duration-700 overflow-hidden">
+            <video id="hero-ambient-video" class="w-full h-full object-cover opacity-85 pointer-events-none" muted="" loop="" playsinline="" preload="metadata">
+            </video>
+        </div>
+
+        <!-- Cinematic Gradient Vignette Overlay -->
+        <div class="absolute inset-0 z-[3] bg-gradient-to-r from-[#060609]/90 via-[#060609]/50 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 z-[3] bg-gradient-to-t from-[#060609] via-transparent to-[#060609]/40 pointer-events-none"></div>
+        <div class="absolute inset-0 z-[3] bg-gradient-to-t from-[#060609] via-transparent to-[#060609]/50 pointer-events-none"></div>
+
+        <!-- Top Hero Status Bar: World Tag + Ambient Reel Toggle + R* Radio FM -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3" id="hero-badges">
+                <span id="hero-world-tag" class="px-3.5 py-1.5 rounded-lg bg-black/75 border border-rockstar-gold/50 text-[11px] font-mono font-bold uppercase tracking-widest text-rockstar-gold">
+                    WORLD 01 // 1899 FRONTIER
+                </span>
+                <button id="btn-ambient-reel" class="px-3.5 py-1.5 rounded-lg glass-panel hover:bg-white/15 text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-200 flex items-center gap-2 transition-all cursor-pointer">
+                    <span id="ambient-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                    <span id="ambient-label">CINEMA AMBIENT REEL: OFF</span>
+                </button>
+            </div>
+
+            <!-- R* Radio FM Live Procedural Audio Tuner -->
+            <div class="glass-panel rounded-xl px-4 py-2.5 flex items-center gap-3.5 border border-white/15 shadow-xl">
+                <button id="btn-radio-toggle" class="w-9 h-9 rounded-lg bg-rockstar-gold hover:bg-rockstar-goldHover text-black flex items-center justify-center transition-transform hover:scale-105 cursor-pointer" title="Toggle R* Radio FM Procedural Audio">
+                    <i id="radio-play-icon" class="fa-solid fa-radio text-sm"></i>
+                </button>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-rockstar-gold font-bold">R* RADIO FM</span>
+                        <div id="radio-eq" class="flex items-end gap-0.5 h-4">
+                            <span class="eq-bar w-1 h-1 bg-rockstar-gold rounded-full"></span>
+                            <span class="eq-bar w-1 h-1 bg-rockstar-gold rounded-full"></span>
+                            <span class="eq-bar w-1 h-1 bg-rockstar-gold rounded-full"></span>
+                            <span class="eq-bar w-1 h-1 bg-rockstar-gold rounded-full"></span>
+                        </div>
+                    </div>
+                    <div id="radio-station-name" class="text-xs font-extrabold text-white truncate">New Hanover Frontier FM</div>
+                    <div id="radio-track-info" class="text-[10px] font-mono text-zinc-400 truncate">Dusty Acoustic Drone &amp; Campfire Embers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Hero Centerpiece Typography & CTAs -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-10">
+            <div class="max-w-3xl">
+                <p id="hero-subtitle" class="world-accent-font text-rockstar-gold text-xs sm:text-sm uppercase tracking-[0.28em] font-bold mb-3">
+                    OUTLAWS FOR LIFE
+                </p>
+                <h1 id="hero-title" class="world-title-font text-4xl sm:text-6xl lg:text-7xl font-black uppercase leading-[1.02] mb-5">
+                    RED DEAD REDEMPTION II
+                </h1>
+                <p id="hero-description" class="text-zinc-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                    America, 1899. The end of the Wild West era has begun. After a robbery goes badly wrong in the western town of Blackwater, Arthur Morgan and the Van der Linde gang are forced to flee.
+                </p>
+
+                <!-- Hero Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <button id="hero-watch-btn" onclick="openTrailerModal(1)" class="px-7 py-4 rounded-xl bg-rockstar-gold hover:bg-rockstar-goldHover text-black font-extrabold text-sm uppercase tracking-wider transition-all transform hover:scale-105 shadow-[0_0_35px_rgba(252,175,23,0.4)] flex items-center gap-3 cursor-pointer">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Watch Official Trailer</span>
+                    </button>
+                    <button id="hero-theater-scroll-btn" onclick="jumpToTrailer(1)" class="px-7 py-4 rounded-xl glass-panel hover:bg-white/15 text-white font-bold text-sm uppercase tracking-wider transition-all flex items-center gap-3 cursor-pointer">
+                        <span>Ambilight Cinema</span>
+                        <i class="fa-solid fa-film text-rockstar-gold"></i>
+                    </button>
+                </div>
+
+                <!-- Interactive Controls Hint -->
+                <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono text-zinc-400">
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">1</kbd>-<kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">4</kbd> Switch World</span>
+                    <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200">HOLD SPACE / CLICK</kbd> Dead Eye</span>
+                    <span>Type <span class="text-rockstar-gold">HESOYAM</span> / <span class="text-rockstar-gold">LEAVEMEALONE</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom 4-World Switcher Bar -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <button onclick="switchWorld(0)" class="world-switch-btn text-left p-3.5 rounded-xl glass-panel border border-rockstar-gold/70 bg-white/10 hover:bg-white/15 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-rockstar-gold mb-1">
+                        <span>01 // 1899</span>
+                        <span class="px-1.5 py-0.2 rounded bg-white/10 text-zinc-300">KEY 1</span>
+                    </div>
+                    <div class="font-rye text-xs sm:text-sm text-white truncate">Red Dead Redemption II</div>
+                </button>
+
+                <button onclick="switchWorld(1)" class="world-switch-btn text-left p-3.5 rounded-xl glass-panel border border-white/10 hover:bg-white/15 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-pink-400 mb-1">
+                        <span>02 // LEONIDA</span>
+                        <span class="px-1.5 py-0.2 rounded bg-white/10 text-zinc-300">KEY 2</span>
+                    </div>
+                    <div class="font-anton tracking-wide text-sm sm:text-base text-white truncate">Grand Theft Auto VI</div>
+                </button>
+
+                <button onclick="switchWorld(2)" class="world-switch-btn text-left p-3.5 rounded-xl glass-panel border border-white/10 hover:bg-white/15 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-sky-400 mb-1">
+                        <span>03 // NOIR</span>
+                        <span class="px-1.5 py-0.2 rounded bg-white/10 text-zinc-300">KEY 3</span>
+                    </div>
+                    <div class="font-bebas tracking-wider text-base sm:text-lg text-white truncate">Max Payne 3</div>
+                </button>
+
+                <button onclick="switchWorld(3)" class="world-switch-btn text-left p-3.5 rounded-xl glass-panel border border-white/10 hover:bg-white/15 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-400 mb-1">
+                        <span>04 // LOS SANTOS</span>
+                        <span class="px-1.5 py-0.2 rounded bg-white/10 text-zinc-300">KEY 4</span>
+                    </div>
+                    <div class="font-archivo text-xs sm:text-sm text-white truncate">GTA Online</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FEATURED TRAILERS & YOUTUBE AMBILIGHT CINEMA THEATER               -->
+    <!-- ===================================================================== -->
+    
+
+    <!-- ===================================================================== -->
+    <!-- 5. FEATURED GAMES 3D-TILT SHOWCASE CARDS                              -->
+    <!-- ===================================================================== -->
+    <section id="games-section" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal-up visible tabbed">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <div class="text-xs font-mono uppercase tracking-[0.25em] text-rockstar-gold mb-2">ROCKSTAR STUDIOS // FLAGSHIP TITLES</div>
+                <h2 class="text-3xl sm:text-5xl font-anton uppercase tracking-wide text-white">Featured Games</h2>
+            </div>
+            <p class="text-xs font-mono text-zinc-400">HOVER CARDS FOR 3D PARALLAX // CLICK TO ENTER WORLD OR SELECT EDITION</p>
+        </div>
+
+        <div id="games-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated via JS with rich procedural key-art canvases -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. ROCKSTAR NEWSWIRE (FILTERABLE EDITORIAL FEED)                      -->
+    <!-- ===================================================================== -->
+    
+
+    <!-- ===================================================================== -->
+    <!-- 7. SNAPMATIC MEDIA GALLERY & 4K (3840x2160) WALLPAPER STUDIO          -->
+    <!-- ===================================================================== -->
+    
+
+    <!-- ===================================================================== -->
+    <!-- 8. FOOTER                                                             -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-white/10 bg-[#040407] py-14 px-4 sm:px-6 lg:px-8 mt-16">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl bg-rockstar-gold flex items-center justify-center font-black text-black text-lg">R*</div>
+                <div>
+                    <div class="text-sm font-extrabold uppercase tracking-wider text-white">Rockstar Games</div>
+                    <div class="text-xs font-mono text-zinc-500">New York • London • Edinburgh • San Diego • Toronto • Bengaluru</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-zinc-400">
+                <span class="text-emerald-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> SOCIAL CLUB ONLINE</span>
+                <span>ESRB MATURE 17+</span>
+                <span>INTERACTIVE SHOWCASE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 9. MODALS: FULL-SCREEN TRAILER THEATER, EDITION STORE, LIGHTBOX & SC  -->
+    <!-- ===================================================================== -->
+
+    <!-- Full-Screen Cinema Trailer Modal -->
+    <div id="trailer-modal" class="hidden fixed inset-0 z-[130] bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8">
+        <div class="relative w-full max-w-6xl rounded-2xl overflow-hidden glass-panel border border-white/20 shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-[#090a10] border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <span class="px-2 py-0.5 rounded bg-rockstar-gold text-black font-black text-[10px] uppercase">YOUTUBE CINEMA</span>
+                    <span id="modal-trailer-title" class="text-xs sm:text-sm font-bold text-white truncate">Official Trailer</span>
+                </div>
+                <button onclick="closeTrailerModal()" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-red-600 text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="aspect-video w-full bg-black relative overflow-hidden">
+                <video id="modal-html5-player" class="w-full h-full object-cover block bg-black" controls="" playsinline="" preload="metadata">
+                </video>
+                <iframe id="modal-youtube-player" class="hidden w-full h-full block bg-black" src="" title="Rockstar Games Fullscreen YouTube Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edition Selector & Store Modal -->
+    <div id="store-modal" class="hidden fixed inset-0 z-[130] bg-black/85 backdrop-blur-xl flex items-center justify-center p-4">
+        <div class="w-full max-w-lg rounded-2xl glass-panel border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono uppercase tracking-widest text-rockstar-gold">ROCKSTAR STORE // EDITION SELECTOR</span>
+                <button onclick="closeModal('store-modal')" class="text-zinc-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <h3 id="store-modal-title" class="text-2xl font-anton uppercase tracking-wide text-white mb-2">Red Dead Redemption II</h3>
+            <p class="text-xs text-zinc-400 mb-6">Select your platform and edition to add to your Rockstar Games Launcher library.</p>
+
+            <div class="space-y-3 mb-6">
+                <label class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-rockstar-gold/60 cursor-pointer">
+                    <div>
+                        <div class="text-sm font-extrabold text-white">Ultimate Edition</div>
+                        <div class="text-xs text-zinc-400">Full Story Mode + Online Bonuses + Steelbook Digital Art</div>
+                    </div>
+                    <span class="text-sm font-mono font-bold text-rockstar-gold">$99.99</span>
+                </label>
+                <label class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 cursor-pointer">
+                    <div>
+                        <div class="text-sm font-extrabold text-white">Standard Edition</div>
+                        <div class="text-xs text-zinc-400">Base Game + Rockstar Launcher Cloud Saves</div>
+                    </div>
+                    <span class="text-sm font-mono font-bold text-white">$59.99</span>
+                </label>
+            </div>
+
+            <button onclick="closeModal('store-modal'); showToast('Added to Rockstar Games Launcher Wishlist!');" class="w-full py-3.5 rounded-xl bg-rockstar-gold hover:bg-rockstar-goldHover text-black font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                Launch in Rockstar Games Launcher
+            </button>
+        </div>
+    </div>
+
+    <!-- 4K Wallpaper Lightbox & Exporter Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-[130] bg-black/90 backdrop-blur-2xl flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl rounded-2xl glass-panel border border-white/15 overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-[#090a10] border-b border-white/10">
+                <div>
+                    <div id="lightbox-title" class="text-sm font-extrabold text-white">4K Wallpaper Preview</div>
+                    <div id="lightbox-subtitle" class="text-[11px] font-mono text-zinc-400">3840 x 2160 UHD RENDER</div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="export4KWallpaper()" class="px-4 py-2 rounded-xl bg-rockstar-gold hover:bg-rockstar-goldHover text-black font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download 4K PNG</span>
+                    </button>
+                    <button onclick="closeModal('lightbox-modal')" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 bg-black flex items-center justify-center relative">
+                <img id="lightbox-web-img" src="" alt="Rockstar High-Res Media" class="hidden w-full max-h-[68vh] object-contain rounded-lg">
+                <canvas id="lightbox-canvas" class="w-full max-h-[68vh] object-contain rounded-lg"></canvas>
+                <img id="lightbox-custom-img" src="" alt="Custom Snapmatic Preview" class="hidden w-full max-h-[68vh] object-contain rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Club & Rockstar Launcher Modal -->
+    <div id="socialclub-modal" class="hidden fixed inset-0 z-[130] bg-black/85 backdrop-blur-xl flex items-center justify-center p-4">
+        <div class="w-full max-w-xl rounded-2xl glass-panel border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rockstar-gold flex items-center justify-center font-black text-black">R*</div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white uppercase tracking-wide">Social Club &amp; Launcher</h3>
+                        <p class="text-xs font-mono text-emerald-400">CONNECTED // CREW: VAN DER LINDE [VDL]</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('socialclub-modal')" class="text-zinc-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-[10px] font-mono text-zinc-400">RDR2 STORY</div>
+                    <div class="text-lg font-black text-rockstar-gold mt-1">94.5%</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-[10px] font-mono text-zinc-400">GTAO RANK</div>
+                    <div class="text-lg font-black text-emerald-400 mt-1">LVL 248</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <div class="text-[10px] font-mono text-zinc-400">CLOUD PING</div>
+                    <div class="text-lg font-black text-sky-400 mt-1">14 ms</div>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <div>
+                    <div class="flex justify-between text-xs font-mono mb-1">
+                        <span class="text-zinc-300">Legend of the West Trophy Progress</span>
+                        <span class="text-rockstar-gold">48 / 52</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full bg-rockstar-gold w-[92%]"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs font-mono mb-1">
+                        <span class="text-zinc-300">Criminal Mastermind Heist Challenge</span>
+                        <span class="text-emerald-400">COMPLETED</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                        <div class="h-full bg-emerald-400 w-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeModal('socialclub-modal')" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider cursor-pointer">
+                Return to Showcase
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 10. COMPLETE APPLICATION JAVASCRIPT ENGINE                            -->
+    <!-- ===================================================================== -->
+    
+
+
+
+
+
+
+<script src="script.js"></script>
+</body></html>
