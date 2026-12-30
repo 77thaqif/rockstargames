@@ -1,0 +1,339 @@
+
+        :root {
+            --rs-gold: #fcaf17;
+            --font-display: 'Rye', 'Cinzel', serif;
+            --font-accent: 'Courier Prime', monospace;
+            --world-accent: #D4AF37;
+            --world-glow: rgba(204, 0, 0, 0.55);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #060609;
+            color: #f4f4f7;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060609;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fcaf17;
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-panel {
+            background: rgba(13, 14, 20, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* World-Specific Dynamic Typography */
+        .world-title-font {
+            font-family: var(--font-display);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .world-accent-font {
+            font-family: var(--font-accent);
+        }
+
+        /* World 0: Red Dead Redemption II (1899 Frontier Woodblock) */
+        body[data-world="0"] #hero-title {
+            color: #fff7ed;
+            text-shadow: 0 6px 32px rgba(204, 0, 0, 0.8), 0 3px 0 #5c0000;
+            letter-spacing: 0.03em;
+        }
+
+        /* World 1: Grand Theft Auto VI (Vice City Neon Gradient) */
+        body[data-world="1"] #hero-title {
+            background: linear-gradient(125deg, #ffffff 10%, #FF2A85 52%, #00F0FF 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 30px rgba(255, 42, 133, 0.6));
+            letter-spacing: 0.02em;
+        }
+
+        /* World 2: Max Payne 3 (São Paulo Noir Stencil) */
+        body[data-world="2"] #hero-title {
+            color: #f8fafc;
+            text-shadow: 0 6px 28px rgba(77, 166, 255, 0.55), 4px 4px 0 #000000;
+            letter-spacing: 0.1em;
+        }
+
+        /* World 3: Grand Theft Auto Online (Los Santos Heavy Outline) */
+        body[data-world="3"] #hero-title {
+            color: #ffffff;
+            -webkit-text-stroke: 2px #000000;
+            text-shadow: 0 8px 32px rgba(0, 230, 118, 0.55), 5px 5px 0 #000000;
+            letter-spacing: 0.01em;
+        }
+
+        /* ========================================================= */
+        /* 1. ZERO-CLICK 1.8s CINEMATIC R* STROBE & FILM-BURN INTRO  */
+        /* ========================================================= */
+        @keyframes introEmblemStrobe {
+            0% {
+                opacity: 0;
+                transform: scale(0.78);
+                filter: brightness(3) blur(10px);
+            }
+            22% {
+                opacity: 1;
+                transform: scale(1.04);
+                filter: brightness(1.5) blur(0px);
+            }
+            75% {
+                opacity: 1;
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.15);
+                filter: brightness(0);
+            }
+        }
+
+        @keyframes lensFlareSweep {
+            0% {
+                transform: translateX(-120%) skewX(-25deg);
+                opacity: 0;
+            }
+            40% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateX(220%) skewX(-25deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes filmBurnPulse {
+            0%, 100% {
+                opacity: 0.45;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.12);
+            }
+        }
+
+        .animate-intro-emblem {
+            animation: introEmblemStrobe 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-lens-flare {
+            animation: lensFlareSweep 1.5s ease-in-out forwards;
+        }
+        .animate-film-burn {
+            animation: filmBurnPulse 1.8s ease-in-out forwards;
+        }
+
+        /* Film Grain & Vignette Overlays */
+        .film-grain {
+            background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+            background-size: 3px 3px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        /* Dead Eye / Bullet-Time Global Effect */
+        #deadeye-overlay {
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            background: radial-gradient(circle at center, transparent 32%, rgba(180, 25, 0, 0.42) 85%, rgba(10, 0, 0, 0.85) 100%);
+            mix-blend-mode: screen;
+        }
+        body.deadeye-active #deadeye-overlay {
+            opacity: 1;
+        }
+        body.deadeye-active #hero-canvas {
+            filter: sepia(0.55) contrast(1.35) saturate(1.4);
+        }
+
+        /* Police Wanted Strobe Overlay */
+        @keyframes policeStrobe {
+            0%, 49% { box-shadow: inset 0 0 85px rgba(239, 68, 68, 0.45); }
+            50%, 100% { box-shadow: inset 0 0 85px rgba(59, 130, 246, 0.45); }
+        }
+        #wanted-strobe-overlay {
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        body.wanted-active #wanted-strobe-overlay {
+            opacity: 1;
+            animation: policeStrobe 0.65s infinite;
+        }
+
+        /* Classic GTA Top-Left Cheat Banner */
+        #cheat-banner {
+            position: fixed;
+            top: 86px;
+            left: 24px;
+            z-index: 140;
+            background: rgba(6, 6, 9, 0.94);
+            border-left: 4px solid #fcaf17;
+            padding: 12px 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+            transform: translateX(-140%);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        #cheat-banner.active {
+            transform: translateX(0);
+        }
+
+        /* Ambilight Glow Behind Cinema Theater */
+        #cinema-ambilight {
+            position: absolute;
+            inset: -28px;
+            background: radial-gradient(circle at center, var(--world-glow) 0%, transparent 72%);
+            filter: blur(48px);
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 0;
+            transition: background 0.6s ease;
+        }
+
+        /* Widescreen 2.39:1 Cinema Letterbox Bars */
+        .letterbox-bar {
+            height: 0px;
+            background: #000000;
+            transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 20;
+        }
+        .letterbox-active .letterbox-bar {
+            height: 36px;
+        }
+
+        /* 3D Tilt Card Perspective */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+        }
+
+        /* Equalizer Animation for R* Radio FM */
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.55s infinite ease-in-out; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.4s infinite ease-in-out 0.15s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.65s infinite ease-in-out 0.3s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.45s infinite ease-in-out 0.1s; }
+
+        /* Scroll Reveal */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    
+
+body{overflow-x:hidden}
+
+#trailer-chapters,#btn-letterbox-toggle,#games-section>div>p{display:none!important}
+#hero-section{min-height:100vh;min-height:100svh}
+.world-switch-btn span[class*='rounded']{display:none}
+#hero-ambient-video-wrap{background:#000}
+@media (max-width:640px){
+#hero-title{font-size:clamp(2rem,9.5vw,3.4rem)!important}
+#hero-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem!important;margin-bottom:1.2rem!important}
+#hero-watch-btn{width:100%;justify-content:center}
+.ws-row{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:.6rem;padding-bottom:.3rem}
+.ws-row>*{flex:0 0 66%;scroll-snap-align:start}
+.world-switch-btn,#hero-watch-btn{min-height:48px}
+#trailer-playlist{max-height:260px!important}
+}
+
+
+.rs-link{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap;transition:color .2s,opacity .2s}
+a.rs-link:hover{color:#fcaf17}
+header.glass-panel{background:rgba(12,8,24,.28)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.12)!important;transition:background .3s}
+header.glass-panel.solid{background:rgba(8,8,14,.88)!important}
+@media (max-width:767px){#m-menu .rs-link{font-size:17px}}
+
+
+#tabs{display:flex;justify-content:safe center;gap:8px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #ffffff14}
+#tabs::-webkit-scrollbar{display:none}
+#tabs a{flex:none;font:600 14px Inter,system-ui,sans-serif;color:#ffffffa6;padding:14px 18px 11px;border-bottom:3px solid transparent;cursor:pointer;transition:color .2s,border-color .2s}
+#tabs a:hover{color:#fff}
+#tabs a[aria-current=page]{color:#fff;border-bottom-color:#fcaf17}
+#tabs a:focus-visible{outline:2px solid #fcaf17;outline-offset:-4px}
+header nav[aria-label=Primary]{display:none!important}
+#hero-section{padding-top:132px!important}
+#tab-banner{height:62vh;min-height:360px;display:flex;align-items:flex-end;padding:0 6vw 36px;background:center/cover;border-bottom:4px solid #a3130d}
+#tab-banner h1{font:clamp(3rem,12vw,10rem)/1 Rye,serif;color:#f2e2bd;text-shadow:0 7px 0 #7a0e08,0 0 60px #000;animation:slam .6s cubic-bezier(.2,1.5,.4,1)}
+[hidden]{display:none!important}
+.tabbed h2{font-family:Rye,serif!important;color:#e8a84a!important}
+#newswire-grid>article:first-child:not(:only-child){grid-column:1/-1}
+#newswire-grid>article:first-child h3{font:clamp(1.4rem,3.5vw,2.6rem)/1.2 Rye,serif}
+#newswire-grid>article,#gallery-grid>div{border:2px solid #6b4a24;transition:transform .3s,box-shadow .3s}
+#newswire-grid>article:hover,#gallery-grid>div:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 20px 50px #a3130d88}
+@keyframes slam{from{opacity:0;transform:scale(2.2);filter:blur(10px)}}
+@media(max-width:700px){#tabs{gap:0}#tabs a{font-size:13px;padding:12px 14px 9px}}
+@media(prefers-reduced-motion:reduce){#tab-banner h1{animation:none}}
+
+
+/* apple.com scale: 44px nav, 17px body, 56/40/21px headings */
+body{font-size:17px;line-height:1.47}
+header>div:first-child{height:52px!important;max-width:1024px!important}
+header .w-10{width:28px!important;height:28px!important;border-radius:7px!important}
+header .w-7{width:19px!important;height:19px!important}
+header .rs-link{font-size:12px!important;font-weight:500;text-transform:none}
+header #btn-nav-music{font-size:12px!important;padding:5px 12px!important;border-radius:999px!important}
+#tabs{gap:4px}
+#tabs a{font-size:12px;font-weight:500;padding:11px 14px 9px;border-bottom-width:2px}
+#hero-section{padding-top:112px!important}
+#hero-title{font-size:56px!important;line-height:1.07!important;margin-bottom:12px!important}
+#hero-description{font-size:17px!important;line-height:1.47!important;max-width:34em}
+#hero-watch-btn{font-size:17px!important;padding:11px 22px!important;border-radius:999px!important}
+#tab-banner{height:360px;min-height:0;padding:0 max(22px,calc(50vw - 512px)) 32px;border-bottom-width:1px}
+#tab-banner h1{font-size:56px;text-shadow:0 3px 0 #7a0e08,0 0 30px #000}
+section[id$="-section"]{padding-top:64px;padding-bottom:64px}
+section[id$="-section"]:not(#hero-section)>div{max-width:1024px!important}
+section h2{font-size:40px!important;line-height:1.1!important}
+section h3{font-size:21px!important;line-height:1.24!important}
+section article p{font-size:14px!important;line-height:1.43!important}
+#newswire-grid>article:first-child h3{font-size:28px!important}
+#newswire-grid>article,#gallery-grid>div{border-width:1px;border-radius:18px;overflow:hidden}
+#newswire-grid>article:hover,#gallery-grid>div:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0008}
+@media(max-width:734px){
+#hero-title{font-size:32px!important}
+#tab-banner{height:240px}
+#tab-banner h1{font-size:32px}
+section h2{font-size:28px!important}
+section[id$="-section"]{padding-top:44px;padding-bottom:44px}
+#hero-section{padding-top:108px!important}
+}
+
+/* simpler hero: still picture, no badges or effects */
+#hero-badges,#hero-subtitle,#hero-ambient-video-wrap,#hero-canvas,#hero-keyart-canvas,#custom-reticle,.film-grain{display:none!important}
+*{cursor:revert}
+#hero-section{background:linear-gradient(90deg,#060609ee 25%,#06060955),url(images/reddeadfirstimage.jpg) center/cover}
+body[data-world="1"] #hero-section{background-image:linear-gradient(90deg,#060609ee 25%,#06060955),url(images/gta-6-firstimage.jpg)}
+body[data-world="2"] #hero-section{background-image:linear-gradient(90deg,#060609ee 25%,#06060955),url(images/max_payne.jpg)}
+body[data-world="3"] #hero-section{background-image:linear-gradient(90deg,#060609ee 25%,#06060955),url(images/gtao_keyart.jpg)}
+#hero-title{text-shadow:0 2px 12px #000!important}
+#hero-watch-btn{box-shadow:none!important}
